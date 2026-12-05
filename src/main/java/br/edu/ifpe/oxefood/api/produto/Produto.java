@@ -5,6 +5,7 @@ import org.hibernate.annotations.SQLRestriction;
 import br.edu.ifpe.oxefood.util.EntidadeAuditavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -24,26 +25,26 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Produto  extends EntidadeAuditavel{
 
-   @ManyToOne
-   private CategoriaProduto categoria;
+  @ManyToOne(optional = false)
+@JoinColumn(nullable = false)
+private CategoriaProduto categoria;
 
+@Column(nullable = false, unique = true, length = 20)
+private String codigo;
 
-   @Column(unique = true)
-   private String codigo;
-    
-   @Column(nullable = false, length = 100)
-   private String titulo;
+@Column(nullable = false, length = 100)
+private String titulo;
 
-   @Column
-   private String descricao;
+@Column(length = 500)
+private String descricao;
 
-   @Column
-   private Double valorUnitario;
+@Column(nullable = false)
+private Double valorUnitario;
 
-   @Column
-   private Integer tempoEntregaMinimo;
+@Column
+private Integer tempoEntregaMinimo;
 
-   @Column
-   private Integer tempoEntregaMaximo;
+@Column
+private Integer tempoEntregaMaximo;
     
 }
