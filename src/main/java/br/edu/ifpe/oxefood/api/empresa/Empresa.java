@@ -11,30 +11,39 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/* JPA */
 @Entity
-@Table(name = "empresa")
+@Table(name = "Empresa")
 @SQLRestriction("habilitado = true")
+
+
+/* LOMBOK */
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Empresa extends EntidadeAuditavel {
+public class Empresa extends EntidadeAuditavel{
 
-    @Column
-    private String razaoSocial;
+    
+  @Column
+   private String site;
+    
+   @Column
+   private String cnpj;
 
-    @Column
-    private String nomeFantasia;
+   @Column
+   private String inscricaoEstadual;
 
-    @Column
-    private String cnpj;
+   @Column(nullable = false, length = 100)
+   private String nomeEmpresarial;
 
-    @Column
-    private String email;
+   @Column
+   private String nomeFantasia;
 
-    @Column
-    private String telefone;
+   @Column
+   private String fone;
 
-    @Column
-    private String endereco;
+   @Column
+   private String foneAlternativo;
+    
 }

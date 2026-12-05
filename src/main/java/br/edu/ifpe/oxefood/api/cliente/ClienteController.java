@@ -13,8 +13,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/cliente")
+@Tag(
+   name = "API Cliente",
+   description = "API responsável pelos servidos de cliente no sistema"
+)
+
+
 public class ClienteController {
 
     private final ClienteService clienteService;
@@ -22,22 +32,25 @@ public class ClienteController {
     public ClienteController(ClienteService service) {
         this.clienteService = service;
     }
+    @Operation(
+       summary = "Serviço responsável por salvar um cliente no sistema.",
+       description = "Exemplo de descrição de um endpoint responsável por inserir um cliente no sistema."
+   )
 
     @PostMapping
-    public ResponseEntity<Cliente> cadastrar(@RequestBody ClienteDTO dto) {
+    public ResponseEntity<Cliente> cadastrar(@RequestBody @Valid  ClienteDTO dto) {
 
         Cliente clienteCadastrado = clienteService.cadastrar(dto);
-
         return ResponseEntity.status(HttpStatus.CREATED).body(clienteCadastrado);
     }
 
     @PutMapping
-    public ResponseEntity<Cliente> atualizar(@RequestBody ClienteDTO dto) {
+    public ResponseEntity<Cliente> atualizar(@RequestBody @Valid  ClienteDTO dto) {
 
-        Cliente clienteAtualizado = clienteService.atualizar(dto);
-
-        return ResponseEntity.ok(clienteAtualizado);
+	    Cliente clienteAtualizado = clienteService.atualizar(dto);
+	    return ResponseEntity.ok(clienteAtualizado);
     }
+
 
     @GetMapping
     public ResponseEntity<List<Cliente>> listar() {
@@ -51,11 +64,14 @@ public class ClienteController {
         return ResponseEntity.ok(clienteService.buscarPorId(id));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remover(@PathVariable Long id) {
+       @DeleteMapping("/{id}")
+   public ResponseEntity<Void> remover(@PathVariable Long id) {
 
         clienteService.remover(id);
-
         return ResponseEntity.noContent().build();
-    }
+   }
+
+
+
 }
+
