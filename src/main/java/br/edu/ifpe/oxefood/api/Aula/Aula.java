@@ -1,4 +1,4 @@
-package br.edu.ifpe.oxefood.api.Aula;
+package br.edu.ifpe.oxefood.api.aula;
 
 import java.time.LocalDate;
 
